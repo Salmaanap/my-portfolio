@@ -1,6 +1,24 @@
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 
+// Display the visitor's local date and time and refresh after backgrounding the tab.
+const currentDate = $("#current-date");
+const currentTime = $("#current-time");
+function updateCurrentDate() {
+  const now = new Date();
+  if (currentDate) {
+    currentDate.dateTime = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+    currentDate.textContent = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric" }).format(now).toUpperCase();
+  }
+  if (currentTime) {
+    currentTime.dateTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+    currentTime.textContent = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).format(now);
+  }
+}
+updateCurrentDate();
+setInterval(updateCurrentDate, 1_000);
+document.addEventListener("visibilitychange", updateCurrentDate);
+
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) entry.target.classList.add("is-visible");
