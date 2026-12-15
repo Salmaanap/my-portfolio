@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Interactive prototypes for document retrieval, operations workflows, research agents, and connected-device monitoring.">
+  <title>AI Systems Lab | Mohamed Salman</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a href="../index.html">MS<span> / PORTFOLIO</span></a><a href="../index.html#work">BACK TO WORK ↗</a></header>
+  <main>
+    <section class="intro"><p class="eyebrow"><span></span> INTERACTIVE PROJECT LAB</p><h1>Ideas, tested<br><em>in practice.</em></h1><p>Explore four working browser prototypes across document retrieval, workflow automation, research agents, and connected systems.</p></section>
+    <nav class="tabs" aria-label="Choose project">
+      <a href="#document-assistant" data-tab="document-assistant">01 / DOCUMENT AI</a>
+      <a href="#operations" data-tab="operations">02 / OPERATIONS</a>
+      <a href="#agents" data-tab="agents">03 / RESEARCH AGENTS</a>
+      <a href="#monitor" data-tab="monitor">04 / EDGE MONITOR</a>
+    </nav>
+    <section class="panel" id="document-assistant" aria-labelledby="doc-title">
+      <div class="panel-heading"><div><p class="eyebrow">DOCUMENT INTELLIGENCE / RETRIEVAL</p><h2 id="doc-title">Evidence<span>Lens</span></h2></div><p>Find relevant passages in a document with transparent source references.</p></div>
+      <div class="notice"><b>Prototype scope</b> · Local keyword-based retrieval with extractive answers. No generative model is connected; text stays in this browser session.</div>
+      <div class="workspace">
+        <div class="input-column"><label for="doc-source">SOURCE DOCUMENT</label><textarea id="doc-source" rows="10">Guardian Drive is a vehicle safety research project. Force sensors positioned on the sides of a vehicle detect impacts and help classify the severity of accidents.
+
+Accident information can be transmitted to a centralized server to create a vehicle accident history. This history may help reduce fraud in the used vehicle market.
+
+The proposed system includes a function to notify emergency responders after an accident, helping coordinate assistance at the scene.</textarea><label for="doc-file">OR LOAD A TEXT FILE (.TXT / .MD)</label><input id="doc-file" type="file" accept=".txt,.md,text/plain,text/markdown"><label for="doc-query">ASK A QUESTION</label><input id="doc-query" value="How does the system detect accidents?" maxlength="500"><button id="doc-run">Find supporting passages</button></div>
+        <div class="result-column"><div class="result-label">RETRIEVAL RESULTS <span>RANKED BY RELEVANCE</span></div><div id="doc-result" class="result" aria-live="polite"><p>Run a query to see matching passages and source references.</p></div></div>
+      </div>
+      <div class="details"><div><span>METHOD</span><p>Tokenization, term frequency, inverse document frequency, cosine similarity and extractive passage selection.</p></div><div><span>NEXT STAGE</span><p>PDF ingestion, semantic embeddings, a model-generated answer, access controls, and evaluation against a labelled dataset.</p></div></div>
+    </section>
+    <section class="panel" id="operations" aria-labelledby="ops-title" hidden>
+      <div class="panel-heading"><div><p class="eyebrow">OPERATIONS / HUMAN-IN-THE-LOOP</p><h2 id="ops-title">Flow<span>Desk</span></h2></div><p>Turn an operations request into a structured, reviewable action plan.</p></div>
+      <div class="notice"><b>Prototype scope</b> · Rules generate a local plan. Nothing is sent, scheduled, purchased, or changed in external systems.</div>
+      <div class="workspace"><div class="input-column"><label for="ops-type">REQUEST TYPE</label><select id="ops-type"><option value="incident">Incident response</option><option value="onboarding">Employee onboarding</option><option value="purchase">Purchase request</option></select><label for="ops-priority">PRIORITY</label><select id="ops-priority"><option>Normal</option><option>High</option><option>Critical</option></select><label for="ops-request">REQUEST DETAILS</label><textarea id="ops-request" rows="7">The monitoring dashboard is reporting repeated sensor connection failures. Prepare an incident response plan for the engineering team.</textarea><button id="ops-run">Create action plan</button></div><div class="result-column"><div class="result-label">PLAN <span>HUMAN APPROVAL REQUIRED</span></div><div id="ops-result" class="result" aria-live="polite"><p>Choose a request type and generate a plan for review.</p></div><div id="ops-approval" hidden><button id="ops-approve" class="secondary">Approve plan locally</button><span id="ops-status" role="status"></span></div></div></div>
+      <div class="details"><div><span>METHOD</span><p>Structured request intake, deterministic workflow routing, priority handling, and an explicit approval checkpoint.</p></div><div><span>NEXT STAGE</span><p>Connect authenticated tools, add persistent audit logs, define approval policies, and test failure recovery.</p></div></div>
+    </section>
+    <section class="panel" id="agents" aria-labelledby="agent-title" hidden>
+      <div class="panel-heading"><div><p class="eyebrow">AGENT SYSTEMS / COLLABORATION</p><h2 id="agent-title">Research<span>Crew</span></h2></div><p>Follow a research workflow through evidence, planning, and critical review.</p></div>
+      <div class="notice"><b>Prototype scope</b> · A deterministic simulation of agent roles using your supplied source text. It does not browse the web or call an LLM.</div>
+      <div class="workspace"><div class="input-column"><label for="agent-goal">RESEARCH QUESTION</label><input id="agent-goal" value="How can connected sensors improve vehicle safety?" maxlength="500"><label for="agent-source">SOURCE NOTES</label><textarea id="agent-source" rows="9">Force sensors can detect the physical impact of a collision. Accident severity can be classified using recorded impact measurements. A central server can maintain a history of incidents. Emergency responders can be notified when an accident is detected.</textarea><button id="agent-run">Run the research workflow</button></div><div class="result-column"><div class="result-label">AGENT TRACE <span>THREE COLLABORATING ROLES</span></div><div id="agent-result" class="result" aria-live="polite"><p>Run the workflow to inspect each role’s output and review checks.</p></div></div></div>
+      <div class="details"><div><span>METHOD</span><p>Evidence extraction, ordered planning, and a review pass with explicit limitations and human verification.</p></div><div><span>NEXT STAGE</span><p>Introduce model-backed agents, tool permissions, retries, trace storage, and benchmark-driven evaluation.</p></div></div>
+    </section>
+    <section class="panel" id="monitor" aria-labelledby="monitor-title" hidden>
+      <div class="panel-heading"><div><p class="eyebrow">ROBOTICS / IOT OBSERVABILITY</p><h2 id="monitor-title">Edge<span>Pulse</span></h2></div><p>Inspect a simulated telemetry stream and flag unusual sensor readings.</p></div>
+      <div class="notice"><b>Prototype scope</b> · Simulated data and a rolling statistical detector. It is not connected to a robot or live device.</div>
+      <div class="workspace"><div class="input-column"><label for="monitor-values">SENSOR VALUES (COMMA OR SPACE SEPARATED)</label><textarea id="monitor-values" rows="7">20, 21, 20, 22, 21, 20, 21, 23, 21, 20, 22, 35, 21, 20, 22</textarea><label for="monitor-window">BASELINE WINDOW</label><select id="monitor-window"><option value="5">5 previous readings</option><option value="8">8 previous readings</option></select><button id="monitor-run">Analyze readings</button><button class="secondary" id="monitor-sample">Load another sample</button></div><div class="result-column"><div class="result-label">TELEMETRY ANALYSIS <span>ROLLING MEDIAN + MAD</span></div><div id="monitor-result" class="result" aria-live="polite"><p>Analyze the sample to inspect the baseline and flagged readings.</p></div></div></div>
+      <div class="details"><div><span>METHOD</span><p>Rolling median and median absolute deviation (MAD), with a minimum deviation threshold for stable streams.</p></div><div><span>NEXT STAGE</span><p>Add device authentication, live telemetry ingestion, persistence, alert routing, and real-world calibration.</p></div></div>
+    </section>
+  </main>
+  <footer>MOHAMED SALMAN / AI SYSTEMS LAB <span>BUILT AS EXPLORATORY PROTOTYPES</span></footer>
+</body>
+</html>
